@@ -539,7 +539,7 @@ textarea.wz-in{min-height:108px;resize:vertical;line-height:1.5}
 <nav class="navlinks" aria-label="Main" style="display: flex; align-items: center; gap: 34px; font-size: 16px; font-weight: 600">
 <a class="navlink" href="#how-it-works">How it works</a>
 <a class="navlink" href="#about">About</a>
-<a class="navlink" href="Pricing.dc.html">Membership</a>
+<a class="navlink" href="membership.html">Membership</a>
 <a class="navlink" href="#safety">Safety &amp; support</a>
 <a class="navlink" href="#faq">FAQ</a>
 </nav>
@@ -550,7 +550,7 @@ textarea.wz-in{min-height:108px;resize:vertical;line-height:1.5}
 <nav class="sheet" aria-label="Menu" sc-camel-on-click="{{closeMenu}}">
 <a class="sl" href="#how-it-works">How it works<span aria-hidden="true">→</span></a>
 <a class="sl" href="#about">About<span aria-hidden="true">→</span></a>
-<a class="sl" href="Pricing.dc.html">Membership<span aria-hidden="true">→</span></a>
+<a class="sl" href="membership.html">Membership<span aria-hidden="true">→</span></a>
 <a class="sl" href="#safety">Safety &amp; support<span aria-hidden="true">→</span></a>
 <a class="sl" href="#faq">FAQ<span aria-hidden="true">→</span></a>
 <button type="button" sc-camel-on-click="{{openFree}}" class="cta-b btn btn-sage">Claim your gifted first circle</button>
@@ -840,7 +840,7 @@ textarea.wz-in{min-height:108px;resize:vertical;line-height:1.5}
 <div class="rv d3" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 30px">
 <button type="button" sc-camel-on-click="{{openFree}}" class="cta-b btn btn-sage">Claim your gifted first circle<svg class="arr" aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
 <button type="button" sc-camel-on-click="{{openJoin}}" class="cta-b btn btn-ghost">Join now</button>
-<a class="navlink ul" href="Pricing.dc.html" style="color: #A9BFA6">Compare plans</a>
+<a class="navlink ul" href="membership.html" style="color: #A9BFA6">Compare plans</a>
 </div>
 <p class="mut rv d4" style="margin: -20px 0 0; text-align: center; font-size: 15px">Each circle is limited to eight men. Have a code from your club? Use it at checkout.</p>
 </div>
@@ -890,7 +890,7 @@ textarea.wz-in{min-height:108px;resize:vertical;line-height:1.5}
 </a>
 <p class="mut" style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 260px">The game may end. The team does not have to.</p>
 </div>
-<nav aria-label="Explore" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 16px"><span style="font-size: 14px; font-weight: 700; color: #8FA68E; margin-bottom: 4px">Explore</span><a class="navlink" href="#top">Home</a><a class="navlink" href="#how-it-works">How it works</a><a class="navlink" href="#about">About</a><a class="navlink" href="Pricing.dc.html">Membership</a></nav>
+<nav aria-label="Explore" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 16px"><span style="font-size: 14px; font-weight: 700; color: #8FA68E; margin-bottom: 4px">Explore</span><a class="navlink" href="#top">Home</a><a class="navlink" href="#how-it-works">How it works</a><a class="navlink" href="#about">About</a><a class="navlink" href="membership.html">Membership</a></nav>
 <nav aria-label="Support" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 16px"><span style="font-size: 14px; font-weight: 700; color: #8FA68E; margin-bottom: 4px">Support</span><a class="navlink" href="#safety">Safety and support</a><a class="navlink" href="#faq">Frequently asked questions</a><button type="button" sc-camel-on-click="{{openFree}}" class="cta-b navlink">Claim your gifted first circle</button></nav>
 <nav aria-label="Legal" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 16px"><span style="font-size: 14px; font-weight: 700; color: #8FA68E; margin-bottom: 4px">Legal</span><a class="navlink" href="#top">Privacy policy</a><a class="navlink" href="#top">Terms of membership</a><a class="navlink" href="#top">Participant agreement</a><a class="navlink" href="#top">Cookie policy</a></nav>
 </div>
@@ -1062,7 +1062,7 @@ if (ho && Date.now() - ho.at < 10 * 60000) {
 window.localStorage.removeItem('playon.handoff');
 var opener = document.querySelector('.cta-b') || { getBoundingClientRect: function () { return { top: 0 }; } };
 setTimeout(function () {
-self.openWizard(opener, 'join', ho.plan);
+self.openWizard(opener, ho.path === 'free' ? 'free' : 'join', ho.plan);
 }, 300);
 }
 } catch (e) {}
@@ -1158,7 +1158,7 @@ this.setState({ armed: true });
 // 'https://formsubmit.co/ajax/hello@playoncircle.com' (confirm its one-time activation email),
 // a Formspree form URL or a Netlify form. Answers go as JSON; if sending fails, the visitor can retry or email them.
 wizardEndpoint() { return 'https://formsubmit.co/ajax/hello@playoncircle.com'; }
-// Plans (placeholders until the real prices are set; keep in step with Pricing.dc.html).
+// Plans (keep in step with membership.html).
 // Paste each plan's Stripe Payment Link into `stripe`: a recurring price with a free trial, so nothing is
 // charged before the free circle, and "allow promotion codes" on, for club codes and gifted places.
 // With no link, checkout runs as a labelled demo.

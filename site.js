@@ -12,7 +12,8 @@
     header: 'Header', hero: 'Hero', s2: 'The transition', s3: 'What Play On is',
     s4: 'The difference', six: 'Why eight men', s6: 'How a circle works', s5: 'Membership',
     s8: 'The founder', s9: 'What Play On is not', s10: 'Gifted first circle',
-    s11: 'Join Play On', faq: 'Questions', cta: 'Closing call to action', foot: 'Footer'
+    s11: 'Join Play On', faq: 'Questions', cta: 'Closing call to action', foot: 'Footer',
+    'm-hero': 'Membership intro', 'm-options': 'Membership options', 'm-foot': 'Membership footer'
   };
   var SKIP = /^(SCRIPT|STYLE|SVG|TITLE|TEXTAREA|NOSCRIPT|HELMET|TEMPLATE)$/i;
 
